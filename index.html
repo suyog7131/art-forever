@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Art Forever</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Mukta:wght@400;600;700&display=swap">
+<style>
+/* Layout: wool-stripe top band, brand row, then either a grid of 8 category cards (home) or a masonry of photos with the section name and a WhatsApp button under each (gallery). */
+:root {
+  --bg: #FBF6F8;
+  --surface: #FFFFFF;
+  --ink: #2B1721;
+  --muted: #6F5560;
+  --line: #EBDCE3;
+  --accent: #B3125A;
+  --accent-ink: #FFFFFF;
+  --gold: #F6B000;
+  --gold-ink: #3A2600;
+  --leaf: #1E7B45;
+  --wa: #12803F;
+  --wa-ink: #FFFFFF;
+  --shadow: rgba(60, 10, 35, 0.14);
+  --font-display: "Baloo 2", "Mukta", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-body: "Mukta", "Noto Sans Devanagari", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #170E13;
+    --surface: #241720;
+    --ink: #F7ECF1;
+    --muted: #C4A9B6;
+    --line: #3A2833;
+    --accent: #FF6FA5;
+    --accent-ink: #2A0A18;
+    --leaf: #5CD08A;
+    --wa: #2BC46B;
+    --wa-ink: #05200E;
+    --shadow: rgba(0, 0, 0, 0.5);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #170E13;
+  --surface: #241720;
+  --ink: #F7ECF1;
+  --muted: #C4A9B6;
+  --line: #3A2833;
+  --accent: #FF6FA5;
+  --accent-ink: #2A0A18;
+  --leaf: #5CD08A;
+  --wa: #2BC46B;
+  --wa-ink: #05200E;
+  --shadow: rgba(0, 0, 0, 0.5);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+img { max-width: 100%; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+}
+a { color: inherit; }
+a:focus-visible, button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.stripe {
+  height: 8px;
+  background: repeating-linear-gradient(90deg, #B3125A 0 36px, #F6B000 36px 72px, #1E7B45 72px 108px, #E8591A 108px 144px);
+}
+.wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 20px 40px;
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  padding-bottom: 20px;
+}
+.brand { min-width: 0; }
+.brand a { text-decoration: none; }
+.brand h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.9rem, 6vw, 2.6rem);
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+  color: var(--accent);
+}
+.brand p {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.btn-wa {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--wa);
+  color: var(--wa-ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+.btn-wa svg { width: 22px; height: 22px; fill: currentColor; flex: none; }
+.btn-wa:hover { filter: brightness(1.08); }
+
+/* Home */
+.lead {
+  margin: 0 0 16px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.25rem;
+  text-wrap: balance;
+}
+.cats {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 14px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.cat {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  text-decoration: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.cat:hover { transform: translateY(-3px); box-shadow: 0 10px 22px var(--shadow); }
+.cat img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  height: auto;
+}
+.cat-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px 14px;
+  min-width: 0;
+}
+.cat-name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.2rem;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.cat-price {
+  align-self: flex-start;
+  background: var(--gold);
+  color: var(--gold-ink);
+  border-radius: 6px;
+  padding: 1px 8px;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+.cat-count { color: var(--muted); font-size: 0.85rem; }
+
+/* Gallery */
+.back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+  color: var(--accent);
+  text-decoration: none;
+}
+.back:hover { text-decoration: underline; }
+.chips {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 4px 0 10px;
+  margin: 0 0 8px;
+  list-style: none;
+  scrollbar-width: thin;
+}
+.chips a {
+  display: block;
+  white-space: nowrap;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  text-decoration: none;
+  font-weight: 600;
+}
+.chips a[aria-current="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+.sec-head h2 {
+  margin: 8px 0 8px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.7rem, 5vw, 2.3rem);
+  line-height: 1.15;
+}
+.prices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 20px;
+  padding: 0;
+  list-style: none;
+}
+.prices li {
+  background: var(--gold);
+  color: var(--gold-ink);
+  border-radius: 8px;
+  padding: 3px 12px;
+  font-weight: 700;
+}
+
+.photos { column-width: 160px; column-gap: 14px; }
+.photo { break-inside: avoid; margin: 0 0 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.photo button.zoom {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+.photo img { display: block; width: 100%; height: auto; }
+.photo figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 8px 8px 12px;
+}
+.photo .nm {
+  min-width: 0;
+  font-weight: 700;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.wa-ico {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--wa);
+  color: var(--wa-ico, var(--wa-ink));
+}
+.wa-ico svg { width: 24px; height: 24px; fill: currentColor; }
+.wa-ico:hover { filter: brightness(1.08); }
+
+footer {
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  color: var(--muted);
+}
+footer strong { color: var(--ink); font-size: 1.1rem; letter-spacing: 0.02em; }
+
+/* Lightbox: always dark, so literal colors are fine here */
+.lb {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: rgba(10, 4, 8, 0.92);
+  padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+}
+.lb[hidden] { display: none; }
+.lb img { max-width: 100%; max-height: calc(100% - 120px); width: auto; height: auto; border-radius: 10px; }
+.lb-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; color: #fff; }
+.lb-bar .nm { font-family: var(--font-display); font-weight: 800; font-size: 1.3rem; }
+.lb-close {
+  position: absolute;
+  top: max(10px, env(safe-area-inset-top, 0px));
+  right: max(10px, env(safe-area-inset-right, 0px));
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cat { transition: none; }
+  .cat:hover { transform: none; }
+}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="wa" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>
+</svg>
+
+</head>
+<body>
+<div class="stripe"></div>
+<div class="wrap" lang="mr">
+  <header class="top">
+    <div class="brand">
+      <a href="#" id="homeLink"><h1>Art Forever</h1></a>
+      <p>Woolen Rangoli Mat</p>
+    </div>
+    <a class="btn-wa" id="topWa" href="#" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg><span>WhatsApp वर ऑर्डर करा</span></a>
+  </header>
+
+  <main id="view"></main>
+
+  <footer>
+    <span>ऑर्डरसाठी WhatsApp / कॉल:</span>
+    <strong>8149700036</strong>
+    <a class="btn-wa" id="footWa" href="#" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg><span>WhatsApp</span></a>
+  </footer>
+</div>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="फोटो मोठा करा">
+  <button class="lb-close" id="lbClose" type="button" aria-label="बंद करा">×</button>
+  <img id="lbImg" alt="">
+  <div class="lb-bar">
+    <span class="nm" id="lbName"></span>
+    <a class="btn-wa" id="lbWa" href="#" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg><span>WhatsApp वर चौकशी करा</span></a>
+  </div>
+</div>
+
+<script>
+(function () {
+  var NUMBER = "918149700036";
+
+  // [file, width, height] — photos are shown under the section name only, no numbers.
+  var SECTIONS = [
+    { slug: "samai", name: "समई आसन", prices: ["₹60 पासून पुढे", "काही डिझाईन ₹150 प्रति पीस"],
+      photos: [["r1",720,448],["r5",678,900],["r4",720,716],["r3",720,503],["r2",715,549],["rr1",900,506],["rr2",625,900],["rr3",675,900]] },
+    { slug: "patavaril", name: "पाटावरील आसन", prices: ["आसन ₹200", "सेट ₹250 पासून (साईजनुसार)"],
+      photos: [["m1",771,900],["s2",900,555],["s1",900,673]] },
+    { slug: "half-phule", name: "हाफ फुले", prices: ["7 इंच ₹60", "10 इंच ₹100"],
+      photos: [["f1",560,900],["f2",591,900],["f3",596,900],["f4",572,900]] },
+    { slug: "chaurang", name: "चौरंग आसन", prices: ["दीड फूट · ₹350"],
+      photos: [["c6",720,830],["c5",506,900],["c4",675,900],["c3",506,900],["c2",900,506],["c1",900,506]] },
+    { slug: "kamal", name: "कमळ", prices: ["₹80 प्रति पीस"],
+      photos: [["k2",900,675],["k1",506,900],["k7",675,900],["k3",675,900],["k4",506,900],["k5",549,900],["k6",675,900]] },
+    { slug: "rangoli-design", name: "Rangoli Design", prices: ["2 फूट मॅट ₹500", "साईज व कलर्स उपलब्ध"],
+      photos: [["l7",506,900],["l6",675,900],["l5",675,900],["l4",675,900],["l3",506,900],["l2",506,900],["l1",900,506]] },
+    { slug: "lakshmi-paule", name: "लक्ष्मी पाऊले", prices: ["10 इंच · ₹100"],
+      photos: [["z1",506,900]] },
+    { slug: "corner-piece", name: "कॉर्नर पीस", prices: ["₹250 पासून", "कॉर्नर पीस व हाफ सर्कल"],
+      photos: [["g1",675,900],["g2",720,885],["g7",708,784],["g5",900,532],["g4",900,536],["g3",675,900]] }
+  ];
+
+  var view = document.getElementById("view");
+
+  function esc(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function pageUrl(slug) {
+    try {
+      var base = location.href.split("#")[0];
+      if (/^https:\/\//.test(base)) return base + (slug ? "#" + slug : "");
+    } catch (e) {}
+    return "";
+  }
+  function waLink(sec, idx) {
+    var msg = "I like this product, please share me details.\nProduct: " + (sec ? sec.name : "Art Forever");
+    if (sec && typeof idx === "number") msg += " (photo " + (idx + 1) + ")";
+    var url = pageUrl(sec ? sec.slug : "");
+    if (url) msg += "\n" + url;
+    return "https://wa.me/" + NUMBER + "?text=" + encodeURIComponent(msg);
+  }
+  function find(slug) {
+    for (var i = 0; i < SECTIONS.length; i++) if (SECTIONS[i].slug === slug) return SECTIONS[i];
+    return null;
+  }
+  function img(p, alt, eager) {
+    return '<img src="img/' + p[0] + '.jpg" width="' + p[1] + '" height="' + p[2] + '" alt="' + esc(alt) + '"' + (eager ? "" : ' loading="lazy"') + ' decoding="async">';
+  }
+
+  function renderHome() {
+    var html = '<p class="lead">आपल्या आवडीचा प्रकार निवडा</p><ul class="cats">';
+    SECTIONS.forEach(function (s, i) {
+      html += '<li><a class="cat" href="#' + s.slug + '">' + img(s.photos[0], s.name, i < 4) +
+        '<span class="cat-body"><span class="cat-name">' + esc(s.name) + '</span>' +
+        '<span class="cat-price">' + esc(s.prices[0]) + '</span>' +
+        '<span class="cat-count">' + s.photos.length + ' फोटो</span></span></a></li>';
+    });
+    view.innerHTML = html + "</ul>";
+    document.title = "Art Forever";
+  }
+
+  function renderSection(s) {
+    var html = '<a class="back" href="#">← सर्व प्रकार</a>';
+    html += '<ul class="chips" aria-label="प्रकार">';
+    SECTIONS.forEach(function (x) {
+      html += '<li><a href="#' + x.slug + '"' + (x === s ? ' aria-current="true"' : "") + ">" + esc(x.name) + "</a></li>";
+    });
+    html += '</ul><div class="sec-head"><h2>' + esc(s.name) + '</h2><ul class="prices">';
+    s.prices.forEach(function (p) { html += "<li>" + esc(p) + "</li>"; });
+    html += '</ul></div><div class="photos">';
+    s.photos.forEach(function (p, i) {
+      html += '<figure class="photo"><button class="zoom" type="button" data-i="' + i + '" aria-label="' + esc(s.name) + ' फोटो मोठा करा">' + img(p, s.name, i < 4) + '</button>' +
+        '<figcaption><span class="nm">' + esc(s.name) + '</span>' +
+        '<a class="wa-ico" href="' + waLink(s, i) + '" target="_blank" rel="noopener" aria-label="WhatsApp वर चौकशी करा: ' + esc(s.name) + '"><svg aria-hidden="true"><use href="#wa"/></svg></a>' +
+        '</figcaption></figure>';
+    });
+    view.innerHTML = html + "</div>";
+    document.title = "Art Forever";
+    view.querySelectorAll(".zoom").forEach(function (b) {
+      b.addEventListener("click", function () { openLightbox(s, parseInt(b.getAttribute("data-i"), 10)); });
+    });
+  }
+
+  var lb = document.getElementById("lb");
+  var lastFocus = null;
+  function openLightbox(s, i) {
+    var p = s.photos[i];
+    lastFocus = document.activeElement;
+    document.getElementById("lbImg").src = "img/" + p[0] + ".jpg";
+    document.getElementById("lbImg").alt = s.name;
+    document.getElementById("lbName").textContent = s.name;
+    document.getElementById("lbWa").href = waLink(s, i);
+    lb.hidden = false;
+    document.getElementById("lbClose").focus();
+  }
+  function closeLightbox() {
+    if (lb.hidden) return;
+    lb.hidden = true;
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  document.getElementById("lbClose").addEventListener("click", closeLightbox);
+  lb.addEventListener("click", function (e) { if (e.target === lb) closeLightbox(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeLightbox(); });
+
+  function route() {
+    closeLightbox();
+    var slug = location.hash.replace(/^#/, "");
+    var s = find(slug);
+    if (s) renderSection(s); else renderHome();
+    window.scrollTo(0, 0);
+  }
+
+  var general = waLink(null);
+  document.getElementById("topWa").href = general;
+  document.getElementById("footWa").href = general;
+  document.getElementById("homeLink").addEventListener("click", function (e) {
+    e.preventDefault();
+    if (location.hash) location.hash = ""; else route();
+  });
+  window.addEventListener("hashchange", route);
+  route();
+})();
+</script>
+
+</body>
+</html>
