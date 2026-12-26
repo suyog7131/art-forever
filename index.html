@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Art Forever</title>
+<meta name="description" content="लोकरीच्या रांगोळी मॅट: समई, पाट, चौरंग, कमळ, उंबरठा पट्टी आणि बरेच काही. ऑर्डर: 8149700036">
+<meta property="og:title" content="Art Forever - Woolen Rangoli Mat">
+<meta property="og:description" content="लोकरीच्या रांगोळी मॅट. WhatsApp वर ऑर्डर करा: 8149700036">
+<meta property="og:image" content="https://suyog7131.github.io/art-forever/img/r5.jpg">
+<meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Mukta:wght@400;600;700&display=swap">
@@ -409,15 +414,19 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
   var timer = null;
 
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
-  function pageUrl(slug) {
-    try { var base = location.href.split("#")[0]; if (/^https:\/\//.test(base)) return base + (slug ? "#" + slug : ""); } catch (e) {}
-    return "";
-  }
+  var SITE = "https://suyog7131.github.io/art-forever/";
   function waLink(sec, idx) {
-    var msg = "I like this product, please share me details.\nProduct: " + (sec ? sec.name : "Art Forever");
-    if (sec && typeof idx === "number") msg += " (photo " + (idx + 1) + ")";
-    var url = pageUrl(sec ? sec.slug : "");
-    if (url) msg += "\n" + url;
+    var msg;
+    if (sec && typeof idx === "number") {
+      var file = sec.photos[idx][0];
+      msg = "नमस्कार! हा product मला आवडला आहे. कृपया याबद्दल माहिती सांगा (किंमत, साईज, कलर्स).\n" +
+            "I like this product, please share me details.\n\n" +
+            "Product: " + sec.name + "\n" + SITE + "share/" + file + ".html";
+    } else if (sec) {
+      msg = "नमस्कार! मला " + sec.name + " बद्दल माहिती हवी आहे.\n" + SITE + "#" + sec.slug;
+    } else {
+      msg = "नमस्कार! मला तुमच्या रांगोळी मॅट बद्दल माहिती हवी आहे.\n" + SITE;
+    }
     return "https://wa.me/" + NUMBER + "?text=" + encodeURIComponent(msg);
   }
   function find(slug) { for (var i = 0; i < SECTIONS.length; i++) if (SECTIONS[i].slug === slug) return SECTIONS[i]; return null; }
