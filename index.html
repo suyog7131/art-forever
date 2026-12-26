@@ -360,14 +360,17 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
   .btn, .cat, .cat img, .photo, .pop { transition: none; }
   .btn:hover, .cat:hover, .cat:hover img, .photo:hover, .pop:hover { transform: none; }
 }
+.intro { padding: 22px 0 6px; }
+.intro h1 { margin: 0; font-size: clamp(1.5rem, 6vw, 2.2rem); line-height: 1.15; }
+.intro p { margin: 6px 0 0; color: var(--muted); font-size: 1rem; }
+.cat-meta { font-size: 0.85rem; }
+#collections { margin-top: 16px; }
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <symbol id="wa" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>
 </svg>
-
-<div class="announce"><div class="gutter"><span data-i18n="an1"></span><span data-i18n="an2"></span><span class="hide-sm" data-i18n="an3"></span></div></div>
 
 <header class="header">
   <div class="gutter">
@@ -376,9 +379,6 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
       <span class="logo-text"><strong>Art Forever</strong><span>Woolen Rangoli Mat</span></span>
     </a>
     <nav class="nav" data-aria="menuAria">
-      <a class="l" href="#collections" data-i18n="navTypes"></a>
-      <a class="l" href="#popular" data-i18n="navPop"></a>
-      <a class="l" href="#how" data-i18n="navHow"></a>
       <div class="header-end">
         <div class="lang" role="group" aria-label="Language / भाषा">
           <button type="button" data-lang="en" aria-pressed="true">EN</button>
@@ -458,9 +458,6 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
     { slug: "umbartha-patti", en: "Umbartha Patti", mr: "उंबरठा पट्टी", isNew: true, prices: { en: ["WhatsApp us for price"], mr: ["किंमतीसाठी WhatsApp करा"] },
       photos: [["u5",1000,563],["u2",1000,563],["u1",1000,563],["u3",1000,563],["u6",1000,563],["u4",562,1000],["k3",675,900],["u7",562,1000],["u8",720,744]] }
   ];
-  // Hero slides and the "popular" row: [section slug, file, width, height]
-  var SLIDES = [["samai","r5",678,900],["umbartha-patti","u5",1000,563],["rangoli-design","l4",675,900],["chaurang","c4",675,900],["corner-piece","g4",900,536],["rangoli-design","l6",675,900]];
-  var POPULAR = [["samai","r5",678,900],["chaurang","c4",675,900],["rangoli-design","l4",675,900],["umbartha-patti","u5",1000,563],["kamal","k1",506,900],["corner-piece","g3",675,900],["half-phule","f2",591,900],["rangoli-design","l6",675,900]];
 
 
   var LANG = "en";
@@ -476,11 +473,12 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
       sh2b: "Tap the green button below.", sh2s: "WhatsApp opens with the message already typed.",
       sh3b: "Attach the screenshot and press Send.", sh3s: "Send the screenshot in the chat, below the message.",
       shGo: "Open WhatsApp",
+      h1s: "Woolen Rangoli Mats", pick: "Tap a collection to see all designs",
       eyebrow: "🪔 Festive special", h1: "Colourful rangoli <em>for your doorstep</em>",
       sub: "Woolen rangoli mats: samai, paat, chaurang, lotus, corner pieces, umbartha patti and more. Order in the size and colours you like.",
       seeAll: "View all collections", stCol: "collections", stDes: "designs", stFrom: "starting from",
       popH: "Popular designs", popS: "Tap a photo to enlarge", fav: "Favourite", zoom: "enlarge photo",
-      colH: "Our collections", colS: " collections", photos: " photos →",
+      colH: "Our collections", colS: " collections", photos: " photos →", photo1: " photo →",
       howH: "How to order", howS: "Just 3 steps",
       hw1b: "Pick a design", hw1s: "Open a collection and tap a photo to see it bigger.",
       hw2b: "Tap WhatsApp", hw2s: "Tap the green WhatsApp button on a photo. We'll show you how to send a screenshot.",
@@ -502,11 +500,12 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
       sh2b: "खालील हिरवे बटण दाबा.", sh2s: "WhatsApp उघडेल आणि मेसेज आपोआप तयार असेल.",
       sh3b: "चॅटमध्ये screenshot जोडून Send करा.", sh3s: "मेसेजच्या खाली screenshot पाठवा.",
       shGo: "WhatsApp उघडा",
+      h1s: "लोकरीच्या रांगोळी मॅट", pick: "सर्व डिझाईन्स पाहण्यासाठी प्रकार निवडा",
       eyebrow: "🪔 सणासुदीसाठी खास", h1: "तुमच्या दारात <em>रंगांची रांगोळी</em>",
       sub: "लोकरीच्या रांगोळी मॅट्स: समई, पाट, चौरंग, कमळ, मोर, उंबरठा पट्टी आणि बरेच काही. साईज व कलर्सनुसार ऑर्डर करा.",
       seeAll: "सर्व प्रकार पहा", stCol: "प्रकार", stDes: "डिझाईन्स", stFrom: "पासून सुरू",
       popH: "लोकप्रिय डिझाईन्स", popS: "फोटो मोठा करून पहा", fav: "आवडते", zoom: "फोटो मोठा करा",
-      colH: "आमचे प्रकार", colS: " collections", photos: " फोटो →",
+      colH: "आमचे प्रकार", colS: " collections", photos: " फोटो →", photo1: " फोटो →",
       howH: "ऑर्डर कशी करावी", howS: "फक्त 3 पायऱ्या",
       hw1b: "डिझाईन निवडा", hw1s: "आवडता प्रकार उघडा आणि फोटो मोठा करून पहा.",
       hw2b: "WhatsApp दाबा", hw2s: "फोटोवरील हिरवे WhatsApp बटण दाबा. screenshot कसा पाठवायचा ते आम्ही दाखवू.",
@@ -524,7 +523,6 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
   function pr(s) { return s.prices[LANG]; }
 
   var view = document.getElementById("view");
-  var timer = null;
 
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
   var SITE = "https://suyog7131.github.io/art-forever/";
@@ -547,102 +545,21 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
 
   /* ---------- Home ---------- */
   function renderHome() {
-    var html = '<section class="hero"><div class="hero-grid"><div>' +
-      '<span class="eyebrow">' + t("eyebrow") + '</span>' +
-      '<h1>' + t("h1") + '</h1>' +
-      '<p class="sub">' + t("sub") + '</p>' +
-      '<div class="hero-cta"><a class="btn btn-grad" href="#collections">' + t("seeAll") + '</a>' +
-      '<a class="btn btn-ghost" href="' + waLink(null) + '" target="_blank" rel="noopener"><svg aria-hidden="true" style="fill:var(--wa)"><use href="#wa"/></svg>WhatsApp</a></div>' +
-      '<div class="stats"><div><b>' + SECTIONS.length + '</b><span>' + t("stCol") + '</span></div><div><b>' + countPhotos() + '+</b><span>' + t("stDes") + '</span></div><div><b>₹60</b><span>' + t("stFrom") + '</span></div></div>' +
-      '</div>' + slider() + '</div></section>';
-    html += '<div class="pattern" aria-hidden="true"></div>';
-    html += '<div class="sec-title" id="popular"><h2>' + t("popH") + '</h2><span>' + t("popS") + '</span></div><ul class="rail">';
-    POPULAR.forEach(function (it, i) {
-      var s = find(it[0]);
-      html += '<li><button class="pop" type="button" data-i="' + i + '" aria-label="' + esc(nm(s)) + ' - ' + t("zoom") + '">' + img(it.slice(1), nm(s), i < 3) +
-        (i < 3 ? '<span class="badge">' + t("fav") + '</span>' : '') + '<span class="pn">' + esc(nm(s)) + '</span></button></li>';
-    });
-    html += '</ul>';
-    html += '<div class="sec-title" id="collections"><h2>' + t("colH") + '</h2><span>' + SECTIONS.length + t("colS") + '</span></div><ul class="cats">';
+    var html = '<section class="intro"><h1>' + t("h1s") + '</h1><p>' + t("pick") + '</p></section><ul class="cats" id="collections">';
     SECTIONS.forEach(function (s, i) {
       html += '<li><a class="cat" href="#' + s.slug + '">' + img(s.photos[0], nm(s), i < 4) + (s.isNew ? '<span class="new">NEW</span>' : '') +
         '<span class="cat-body"><span class="cat-name">' + esc(nm(s)) + '</span>' +
-        '<span class="cat-meta"><span class="pill">' + esc(pr(s)[0]) + '</span><span>' + s.photos.length + t("photos") + '</span></span></span></a></li>';
+        '<span class="cat-meta"><span>' + s.photos.length + t(s.photos.length === 1 ? "photo1" : "photos") + '</span></span></span></a></li>';
     });
     html += '</ul>';
-    html += '<div class="sec-title" id="how"><h2>' + t("howH") + '</h2><span>' + t("howS") + '</span></div><ol class="steps">' +
-      '<li><b>' + t("hw1b") + '</b><span>' + t("hw1s") + '</span></li>' +
-      '<li><b>' + t("hw2b") + '</b><span>' + t("hw2s") + '</span></li>' +
-      '<li><b>' + t("hw3b") + '</b><span>' + t("hw3s") + '</span></li></ol>';
-    html += '<div class="cta-band"><div><h3>' + t("ctaH") + '</h3><p>' + t("ctaP") + '</p></div>' +
-      '<a class="btn btn-wa" href="' + waLink(null) + '" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>' + t("ctaBtn") + '</a></div>';
     view.innerHTML = html;
     document.title = "Art Forever";
-    startSlider();
-    view.querySelectorAll(".pop").forEach(function (b) {
-      b.addEventListener("click", function () {
-        var list = POPULAR.map(function (it) { return { p: it.slice(1), sec: find(it[0]), idx: indexOf(find(it[0]), it[1]) }; });
-        openViewer(list, parseInt(b.getAttribute("data-i"), 10));
-      });
-    });
   }
-  function countPhotos() { var n = 0; SECTIONS.forEach(function (s) { n += s.photos.length; }); return n; }
-  function indexOf(sec, file) { for (var i = 0; i < sec.photos.length; i++) if (sec.photos[i][0] === file) return i; return 0; }
-
-  function slider() {
-    var h = '<div class="slider" id="slider" role="region" aria-roledescription="carousel" aria-label="' + t("carousel") + '">';
-    SLIDES.forEach(function (it, i) {
-      var s = find(it[0]);
-      h += '<a class="slide' + (i === 0 ? " on" : "") + '" href="#' + s.slug + '" aria-label="' + esc(nm(s)) + '"><img class="bg" src="' + src(it[1]) + '" alt="" aria-hidden="true">' +
-        '<img class="fg" src="' + src(it[1]) + '" alt="' + esc(nm(s)) + '"' + (i === 0 ? "" : ' loading="lazy"') + '>' +
-        '<span class="cap"><span>' + esc(nm(s)) + '</span><small>' + t("view") + '</small></span></a>';
-    });
-    h += '<div class="dots">';
-    SLIDES.forEach(function (_, i) { h += '<button type="button" data-i="' + i + '" aria-label="' + t("slide") + (i + 1) + '"' + (i === 0 ? ' aria-current="true"' : "") + '></button>'; });
-    h += '</div><button class="arrow prev" type="button" aria-label="' + t("prev") + '">‹</button><button class="arrow next" type="button" aria-label="' + t("next") + '">›</button></div>';
-    return h;
-  }
-  function startSlider() {
-    var root = document.getElementById("slider");
-    if (!root) return;
-    var slides = root.querySelectorAll(".slide"), dots = root.querySelectorAll(".dots button"), cur = 0;
-    function show(n) {
-      cur = (n + slides.length) % slides.length;
-      slides.forEach(function (s, i) {
-        s.classList.toggle("on", i === cur);
-        s.setAttribute("aria-hidden", i === cur ? "false" : "true");
-        s.tabIndex = i === cur ? 0 : -1;
-      });
-      dots.forEach(function (d, i) { if (i === cur) d.setAttribute("aria-current", "true"); else d.removeAttribute("aria-current"); });
-    }
-    function play() {
-      stopSlider();
-      if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      timer = setInterval(function () { show(cur + 1); }, 4500);
-    }
-    dots.forEach(function (d) { d.addEventListener("click", function () { show(parseInt(d.getAttribute("data-i"), 10)); play(); }); });
-    root.querySelector(".prev").addEventListener("click", function () { show(cur - 1); play(); });
-    root.querySelector(".next").addEventListener("click", function () { show(cur + 1); play(); });
-    root.addEventListener("mouseenter", stopSlider);
-    root.addEventListener("mouseleave", play);
-    root.addEventListener("focusin", stopSlider);
-    root.addEventListener("focusout", play);
-    var sx = null;
-    root.addEventListener("touchstart", function (e) { sx = e.touches[0].clientX; }, { passive: true });
-    root.addEventListener("touchend", function (e) {
-      if (sx === null) return;
-      var dx = e.changedTouches[0].clientX - sx; sx = null;
-      if (Math.abs(dx) > 40) { show(cur + (dx < 0 ? 1 : -1)); play(); }
-    });
-    show(0); play();
-  }
-  function stopSlider() { if (timer) { clearInterval(timer); timer = null; } }
-
+    
   /* ---------- Section ---------- */
   function renderSection(s) {
-    var html = '<a class="back" href="#">' + t("back") + '</a><ul class="chips" aria-label="' + t("chips") + '">';
-    SECTIONS.forEach(function (x) { html += '<li><a href="#' + x.slug + '"' + (x === s ? ' aria-current="true"' : "") + ">" + esc(nm(x)) + "</a></li>"; });
-    html += '</ul><div class="sec-head"><h2>' + esc(nm(s)) + '</h2><ul class="prices">';
+    var html = '<a class="back" href="#">' + t("back") + '</a>';
+    html += '<div class="sec-head"><h2>' + esc(nm(s)) + '</h2><ul class="prices">';
     pr(s).forEach(function (p) { html += "<li>" + esc(p) + "</li>"; });
     html += '</ul></div><div class="photos">';
     s.photos.forEach(function (p, i) {
@@ -738,7 +655,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
 
   /* ---------- Routing ---------- */
   function route(keepScroll) {
-    closeSheet(); closeViewer(); stopSlider();
+    closeSheet(); closeViewer();
     var y = window.pageYOffset;
     var slug = location.hash.replace(/^#/, "");
     var s = find(slug);
