@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Art Forever</title>
-<meta name="description" content="लोकरीच्या रांगोळी मॅट: समई, पाट, चौरंग, कमळ, उंबरठा पट्टी आणि बरेच काही. ऑर्डर: 8149700036">
+<meta name="description" content="Woolen rangoli mats: samai, paat, chaurang, lotus, corner pieces, umbartha patti and more. Order on WhatsApp: 8149700036">
 <meta property="og:title" content="Art Forever - Woolen Rangoli Mat">
-<meta property="og:description" content="लोकरीच्या रांगोळी मॅट. WhatsApp वर ऑर्डर करा: 8149700036">
+<meta property="og:description" content="Woolen rangoli mats. Order on WhatsApp: 8149700036">
 <meta property="og:image" content="https://suyog7131.github.io/art-forever/img/r5.jpg">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -125,6 +125,17 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
 .btn-grad { background: var(--grad); color: #fff; box-shadow: 0 8px 20px rgba(194, 24, 91, 0.35); }
 .btn-ghost { background: var(--surface); color: var(--ink); border: 1px solid var(--line); }
 .header .btn { padding: 8px 16px; font-size: 0.9rem; }
+.header-end { display: flex; align-items: center; gap: 10px; }
+.lang { display: inline-flex; padding: 3px; border-radius: 999px; background: var(--tint); }
+.lang button { border: 0; background: transparent; color: var(--muted); font: inherit; font-weight: 700; font-size: 0.84rem; min-height: 36px; padding: 0 13px; border-radius: 999px; cursor: pointer; }
+.lang button[aria-pressed="true"] { background: var(--grad); color: #fff; }
+.lang button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 480px) {
+  .header .gutter { gap: 8px; }
+  .logo-text span { display: none; }
+  .header #topWa { padding: 0; width: 42px; height: 42px; justify-content: center; }
+  .header #topWa span { display: none; }
+}
 
 /* Rangoli pattern divider */
 .pattern {
@@ -356,19 +367,25 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
   <symbol id="wa" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>
 </svg>
 
-<div class="announce"><div class="gutter"><span>🪔 लोकरीच्या रांगोळी मॅट</span><span>साईज व कलर्स उपलब्ध</span><span class="hide-sm">ऑर्डर: 8149700036</span></div></div>
+<div class="announce"><div class="gutter"><span data-i18n="an1"></span><span data-i18n="an2"></span><span class="hide-sm" data-i18n="an3"></span></div></div>
 
 <header class="header">
   <div class="gutter">
-    <a class="logo" href="#" id="homeLink" aria-label="Art Forever, मुख्य पान">
+    <a class="logo" href="#" id="homeLink" data-aria="homeAria">
       <span class="logo-mark" aria-hidden="true">A</span>
       <span class="logo-text"><strong>Art Forever</strong><span>Woolen Rangoli Mat</span></span>
     </a>
-    <nav class="nav" aria-label="मेनू">
-      <a class="l" href="#collections">प्रकार</a>
-      <a class="l" href="#popular">लोकप्रिय</a>
-      <a class="l" href="#how">ऑर्डर कशी करावी</a>
-      <a class="btn btn-wa" id="topWa" href="#" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg><span>ऑर्डर करा</span></a>
+    <nav class="nav" data-aria="menuAria">
+      <a class="l" href="#collections" data-i18n="navTypes"></a>
+      <a class="l" href="#popular" data-i18n="navPop"></a>
+      <a class="l" href="#how" data-i18n="navHow"></a>
+      <div class="header-end">
+        <div class="lang" role="group" aria-label="Language / भाषा">
+          <button type="button" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang="mr" aria-pressed="false">मराठी</button>
+        </div>
+        <a class="btn btn-wa" id="topWa" href="#" target="_blank" rel="noopener" data-aria="orderBtn"><svg aria-hidden="true"><use href="#wa"/></svg><span data-i18n="orderBtn"></span></a>
+      </div>
     </nav>
   </div>
 </header>
@@ -379,40 +396,40 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
   <div class="pattern" aria-hidden="true" style="margin-top:-32px;margin-bottom:26px"></div>
   <div class="gutter">
     <div>
-      <h3>ऑर्डरसाठी संपर्क करा</h3>
-      <p>WhatsApp / कॉल</p>
+      <h3 data-i18n="ftH"></h3>
+      <p data-i18n="ftP"></p>
       <div class="num">8149700036</div>
     </div>
-    <a class="btn btn-wa" id="footWa" href="#" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg><span>WhatsApp वर मेसेज करा</span></a>
+    <a class="btn btn-wa" id="footWa" href="#" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg><span data-i18n="ftBtn"></span></a>
     <div class="copy">© Art Forever · Woolen Rangoli Mat</div>
   </div>
 </footer>
 
-<a class="fab" id="fabWa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp वर चौकशी करा"><svg aria-hidden="true"><use href="#wa"/></svg><span class="hide-sm">WhatsApp</span></a>
+<a class="fab" id="fabWa" href="#" target="_blank" rel="noopener" data-aria="enqAria0"><svg aria-hidden="true"><use href="#wa"/></svg><span class="hide-sm">WhatsApp</span></a>
 
-<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="फोटो मोठा करा">
-  <button class="lb-close" id="lbClose" type="button" aria-label="बंद करा">×</button>
-  <button class="lb-nav p" id="lbPrev" type="button" aria-label="मागील फोटो">‹</button>
-  <button class="lb-nav n" id="lbNext" type="button" aria-label="पुढील फोटो">›</button>
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" data-aria="viewAria">
+  <button class="lb-close" id="lbClose" type="button" data-aria="close">×</button>
+  <button class="lb-nav p" id="lbPrev" type="button" data-aria="prevPhoto">‹</button>
+  <button class="lb-nav n" id="lbNext" type="button" data-aria="nextPhoto">›</button>
   <div class="lb-stage" id="lbStage"><img id="lbImg" alt=""></div>
   <div class="lb-bar">
     <span class="nm" id="lbName"></span>
     <span class="ct" id="lbCount"></span>
-    <a class="btn btn-wa" id="lbWa" href="#" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg><span>WhatsApp वर चौकशी करा</span></a>
+    <a class="btn btn-wa" id="lbWa" href="#" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg><span data-i18n="enqLong"></span></a>
   </div>
 </div>
 
 <div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="shTitle">
   <div class="sh-panel">
-    <button class="sh-close" id="shClose" type="button" aria-label="बंद करा">×</button>
-    <h3 id="shTitle">ऑर्डर करण्यासाठी</h3>
+    <button class="sh-close" id="shClose" type="button" data-aria="close">×</button>
+    <h3 id="shTitle" data-i18n="shTitle"></h3>
     <figure class="sh-photo"><img id="shImg" alt=""><figcaption id="shName"></figcaption></figure>
     <ol class="sh-steps">
-      <li><b>या फोटोचा screenshot घ्या.</b> <span>तुमच्या फोनचा screenshot घ्या, म्हणजे आम्हाला कोणता डिझाईन आवडला ते कळेल.</span></li>
-      <li><b>खालील हिरवे बटण दाबा.</b> <span>WhatsApp उघडेल आणि मेसेज आपोआप तयार असेल.</span></li>
-      <li><b>चॅटमध्ये screenshot जोडून Send करा.</b> <span>मेसेजच्या खाली screenshot पाठवा.</span></li>
+      <li><b data-i18n="sh1b"></b> <span data-i18n="sh1s"></span></li>
+      <li><b data-i18n="sh2b"></b> <span data-i18n="sh2s"></span></li>
+      <li><b data-i18n="sh3b"></b> <span data-i18n="sh3s"></span></li>
     </ol>
-    <a class="btn btn-wa sh-go" id="shGo" href="#" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg><span>WhatsApp उघडा</span></a>
+    <a class="btn btn-wa sh-go" id="shGo" href="#" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg><span data-i18n="shGo"></span></a>
   </div>
 </div>
 
@@ -422,28 +439,89 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
 
   // [file, width, height] — photos are shown under the section name only, no numbers.
   var SECTIONS = [
-    { slug: "samai", name: "समई आसन", prices: ["₹60 पासून पुढे", "काही डिझाईन ₹150 प्रति पीस"],
+    { slug: "samai", en: "Samai Aasan", mr: "समई आसन", prices: { en: ["From ₹60", "Some designs ₹150 per piece"], mr: ["₹60 पासून पुढे", "काही डिझाईन ₹150 प्रति पीस"] },
       photos: [["r1",720,448],["r5",678,900],["r4",720,716],["r3",720,503],["r2",715,549],["rr1",900,506],["rr2",625,900],["rr3",675,900]] },
-    { slug: "patavaril", name: "पाटावरील आसन", prices: ["आसन ₹200", "सेट ₹250 पासून (साईजनुसार)"],
+    { slug: "patavaril", en: "Paat Aasan", mr: "पाटावरील आसन", prices: { en: ["Single mat ₹200", "Set from ₹250 (by size)"], mr: ["आसन ₹200", "सेट ₹250 पासून (साईजनुसार)"] },
       photos: [["m1",771,900],["s2",900,555],["s1",900,673]] },
-    { slug: "half-phule", name: "हाफ फुले", prices: ["7 इंच ₹60", "10 इंच ₹100"],
+    { slug: "half-phule", en: "Half Flowers", mr: "हाफ फुले", prices: { en: ["7 inch ₹60", "10 inch ₹100"], mr: ["7 इंच ₹60", "10 इंच ₹100"] },
       photos: [["f1",560,900],["f2",591,900],["f3",596,900],["f4",572,900]] },
-    { slug: "chaurang", name: "चौरंग आसन", prices: ["दीड फूट · ₹350"],
+    { slug: "chaurang", en: "Chaurang Aasan", mr: "चौरंग आसन", prices: { en: ["1.5 ft · ₹350"], mr: ["दीड फूट · ₹350"] },
       photos: [["c6",720,830],["c5",506,900],["c4",675,900],["c3",506,900],["c2",900,506],["c1",900,506]] },
-    { slug: "kamal", name: "कमळ", prices: ["₹80 प्रति पीस"],
+    { slug: "kamal", en: "Kamal (Lotus)", mr: "कमळ", prices: { en: ["₹80 per piece"], mr: ["₹80 प्रति पीस"] },
       photos: [["k2",900,675],["k1",506,900],["k7",675,900],["k4",506,900],["k5",549,900],["k6",675,900]] },
-    { slug: "rangoli-design", name: "Rangoli Design", prices: ["2 फूट मॅट ₹500", "साईज व कलर्स उपलब्ध"],
+    { slug: "rangoli-design", en: "Rangoli Design", mr: "रांगोळी डिझाईन", prices: { en: ["2 ft mat ₹500", "Sizes & colours available"], mr: ["2 फूट मॅट ₹500", "साईज व कलर्स उपलब्ध"] },
       photos: [["l7",506,900],["l6",675,900],["l5",675,900],["l4",675,900],["l3",506,900],["l2",506,900],["l1",900,506]] },
-    { slug: "lakshmi-paule", name: "लक्ष्मी पाऊले", prices: ["10 इंच · ₹100"],
+    { slug: "lakshmi-paule", en: "Lakshmi Footprints", mr: "लक्ष्मी पाऊले", prices: { en: ["10 inch · ₹100"], mr: ["10 इंच · ₹100"] },
       photos: [["z1",506,900]] },
-    { slug: "corner-piece", name: "कॉर्नर पीस", prices: ["₹250 पासून", "कॉर्नर पीस व हाफ सर्कल"],
+    { slug: "corner-piece", en: "Corner Piece", mr: "कॉर्नर पीस", prices: { en: ["From ₹250", "Corner pieces & half circles"], mr: ["₹250 पासून", "कॉर्नर पीस व हाफ सर्कल"] },
       photos: [["g1",675,900],["g2",720,885],["g7",708,784],["g5",900,532],["g4",900,536],["g3",675,900]] },
-    { slug: "umbartha-patti", name: "उंबरठा पट्टी", isNew: true, prices: ["किंमतीसाठी WhatsApp करा"],
+    { slug: "umbartha-patti", en: "Umbartha Patti", mr: "उंबरठा पट्टी", isNew: true, prices: { en: ["WhatsApp us for price"], mr: ["किंमतीसाठी WhatsApp करा"] },
       photos: [["u5",1000,563],["u2",1000,563],["u1",1000,563],["u3",1000,563],["u6",1000,563],["u4",562,1000],["k3",675,900],["u7",562,1000],["u8",720,744]] }
   ];
   // Hero slides and the "popular" row: [section slug, file, width, height]
   var SLIDES = [["samai","r5",678,900],["umbartha-patti","u5",1000,563],["rangoli-design","l4",675,900],["chaurang","c4",675,900],["corner-piece","g4",900,536],["rangoli-design","l6",675,900]];
   var POPULAR = [["samai","r5",678,900],["chaurang","c4",675,900],["rangoli-design","l4",675,900],["umbartha-patti","u5",1000,563],["kamal","k1",506,900],["corner-piece","g3",675,900],["half-phule","f2",591,900],["rangoli-design","l6",675,900]];
+
+
+  var LANG = "en";
+  try { var saved = localStorage.getItem("af-lang"); if (saved === "mr" || saved === "en") LANG = saved; } catch (e) {}
+  var I18N = {
+    en: {
+      an1: "🪔 Woolen Rangoli Mats", an2: "Sizes & colours available", an3: "Order: 8149700036",
+      homeAria: "Art Forever, home", menuAria: "Menu", navTypes: "Collections", navPop: "Popular", navHow: "How to order", orderBtn: "Order",
+      ftH: "Contact us to order", ftP: "WhatsApp / Call", ftBtn: "Message us on WhatsApp", enqAria0: "Enquire on WhatsApp",
+      viewAria: "Enlarged photo", close: "Close", prevPhoto: "Previous photo", nextPhoto: "Next photo", enqLong: "Enquire on WhatsApp",
+      shTitle: "To place your order",
+      sh1b: "Take a screenshot of this photo.", sh1s: "Screenshot it on your phone so we know which design you like.",
+      sh2b: "Tap the green button below.", sh2s: "WhatsApp opens with the message already typed.",
+      sh3b: "Attach the screenshot and press Send.", sh3s: "Send the screenshot in the chat, below the message.",
+      shGo: "Open WhatsApp",
+      eyebrow: "🪔 Festive special", h1: "Colourful rangoli <em>for your doorstep</em>",
+      sub: "Woolen rangoli mats: samai, paat, chaurang, lotus, corner pieces, umbartha patti and more. Order in the size and colours you like.",
+      seeAll: "View all collections", stCol: "collections", stDes: "designs", stFrom: "starting from",
+      popH: "Popular designs", popS: "Tap a photo to enlarge", fav: "Favourite", zoom: "enlarge photo",
+      colH: "Our collections", colS: " collections", photos: " photos →",
+      howH: "How to order", howS: "Just 3 steps",
+      hw1b: "Pick a design", hw1s: "Open a collection and tap a photo to see it bigger.",
+      hw2b: "Tap WhatsApp", hw2s: "Tap the green WhatsApp button on a photo. We'll show you how to send a screenshot.",
+      hw3b: "Fix size & colour", hw3s: "Agree on size, colour and price in the chat.",
+      ctaH: "Want a special rangoli mat for your home?", ctaP: "Message us on WhatsApp now.", ctaBtn: "Order on WhatsApp",
+      carousel: "Our rangoli", view: "View →", slide: "Slide ", prev: "Previous", next: "Next",
+      back: "← All collections", chips: "Collections", enq: "Enquire", enqFor: "Enquire on WhatsApp: ",
+      msgPhoto: "Hello! I like this product, please share me details (price, size, colours).\n",
+      msgShot: "📸 Screenshot of this product is below.",
+      msgSec: "Hello! I would like to know about ", msgGen: "Hello! I would like to know about your rangoli mats.\n"
+    },
+    mr: {
+      an1: "🪔 लोकरीच्या रांगोळी मॅट", an2: "साईज व कलर्स उपलब्ध", an3: "ऑर्डर: 8149700036",
+      homeAria: "Art Forever, मुख्य पान", menuAria: "मेनू", navTypes: "प्रकार", navPop: "लोकप्रिय", navHow: "ऑर्डर कशी करावी", orderBtn: "ऑर्डर करा",
+      ftH: "ऑर्डरसाठी संपर्क करा", ftP: "WhatsApp / कॉल", ftBtn: "WhatsApp वर मेसेज करा", enqAria0: "WhatsApp वर चौकशी करा",
+      viewAria: "फोटो मोठा करा", close: "बंद करा", prevPhoto: "मागील फोटो", nextPhoto: "पुढील फोटो", enqLong: "WhatsApp वर चौकशी करा",
+      shTitle: "ऑर्डर करण्यासाठी",
+      sh1b: "या फोटोचा screenshot घ्या.", sh1s: "तुमच्या फोनचा screenshot घ्या, म्हणजे आम्हाला कोणता डिझाईन आवडला ते कळेल.",
+      sh2b: "खालील हिरवे बटण दाबा.", sh2s: "WhatsApp उघडेल आणि मेसेज आपोआप तयार असेल.",
+      sh3b: "चॅटमध्ये screenshot जोडून Send करा.", sh3s: "मेसेजच्या खाली screenshot पाठवा.",
+      shGo: "WhatsApp उघडा",
+      eyebrow: "🪔 सणासुदीसाठी खास", h1: "तुमच्या दारात <em>रंगांची रांगोळी</em>",
+      sub: "लोकरीच्या रांगोळी मॅट्स: समई, पाट, चौरंग, कमळ, मोर, उंबरठा पट्टी आणि बरेच काही. साईज व कलर्सनुसार ऑर्डर करा.",
+      seeAll: "सर्व प्रकार पहा", stCol: "प्रकार", stDes: "डिझाईन्स", stFrom: "पासून सुरू",
+      popH: "लोकप्रिय डिझाईन्स", popS: "फोटो मोठा करून पहा", fav: "आवडते", zoom: "फोटो मोठा करा",
+      colH: "आमचे प्रकार", colS: " collections", photos: " फोटो →",
+      howH: "ऑर्डर कशी करावी", howS: "फक्त 3 पायऱ्या",
+      hw1b: "डिझाईन निवडा", hw1s: "आवडता प्रकार उघडा आणि फोटो मोठा करून पहा.",
+      hw2b: "WhatsApp दाबा", hw2s: "फोटोवरील हिरवे WhatsApp बटण दाबा. screenshot कसा पाठवायचा ते आम्ही दाखवू.",
+      hw3b: "साईज व कलर ठरवा", hw3s: "चॅटमध्ये साईज, कलर आणि किंमत निश्चित करा.",
+      ctaH: "तुमच्या घरासाठी खास रांगोळी मॅट हवी आहे?", ctaP: "आत्ताच WhatsApp वर मेसेज करा.", ctaBtn: "WhatsApp वर ऑर्डर करा",
+      carousel: "आमच्या रांगोळी", view: "पहा →", slide: "स्लाईड ", prev: "मागील", next: "पुढील",
+      back: "← सर्व प्रकार", chips: "प्रकार", enq: "चौकशी", enqFor: "WhatsApp वर चौकशी करा: ",
+      msgPhoto: "नमस्कार! हा product मला आवडला आहे. कृपया याबद्दल माहिती सांगा (किंमत, साईज, कलर्स).\nI like this product, please share me details.\n",
+      msgShot: "📸 या product चा screenshot खाली पाठवत आहे / Screenshot below.",
+      msgSec: "नमस्कार! मला ", msgGen: "नमस्कार! मला तुमच्या रांगोळी मॅट बद्दल माहिती हवी आहे.\n"
+    }
+  };
+  function t(k) { return I18N[LANG][k]; }
+  function nm(s) { return LANG === "mr" ? s.mr : s.en; }
+  function pr(s) { return s.prices[LANG]; }
 
   var view = document.getElementById("view");
   var timer = null;
@@ -453,14 +531,11 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
   function waLink(sec, idx) {
     var msg;
     if (sec && typeof idx === "number") {
-      msg = "नमस्कार! हा product मला आवडला आहे. कृपया याबद्दल माहिती सांगा (किंमत, साईज, कलर्स).\n" +
-            "I like this product, please share me details.\n\n" +
-            "Product: " + sec.name + "\n" +
-            "📸 या product चा screenshot खाली पाठवत आहे / Screenshot below.";
+      msg = t("msgPhoto") + "\nProduct: " + sec.en + " (" + sec.mr + ")\n" + t("msgShot");
     } else if (sec) {
-      msg = "नमस्कार! मला " + sec.name + " बद्दल माहिती हवी आहे.";
+      msg = LANG === "mr" ? t("msgSec") + sec.mr + " बद्दल माहिती हवी आहे." : t("msgSec") + sec.en + ".";
     } else {
-      msg = "नमस्कार! मला तुमच्या रांगोळी मॅट बद्दल माहिती हवी आहे.\n" + SITE;
+      msg = t("msgGen") + SITE;
     }
     return "https://wa.me/" + NUMBER + "?text=" + encodeURIComponent(msg);
   }
@@ -473,34 +548,34 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
   /* ---------- Home ---------- */
   function renderHome() {
     var html = '<section class="hero"><div class="hero-grid"><div>' +
-      '<span class="eyebrow">🪔 सणासुदीसाठी खास</span>' +
-      '<h1>तुमच्या दारात <em>रंगांची रांगोळी</em></h1>' +
-      '<p class="sub">लोकरीच्या रांगोळी मॅट्स: समई, पाट, चौरंग, कमळ, मोर, उंबरठा पट्टी आणि बरेच काही. साईज व कलर्सनुसार ऑर्डर करा.</p>' +
-      '<div class="hero-cta"><a class="btn btn-grad" href="#collections">सर्व प्रकार पहा</a>' +
+      '<span class="eyebrow">' + t("eyebrow") + '</span>' +
+      '<h1>' + t("h1") + '</h1>' +
+      '<p class="sub">' + t("sub") + '</p>' +
+      '<div class="hero-cta"><a class="btn btn-grad" href="#collections">' + t("seeAll") + '</a>' +
       '<a class="btn btn-ghost" href="' + waLink(null) + '" target="_blank" rel="noopener"><svg aria-hidden="true" style="fill:var(--wa)"><use href="#wa"/></svg>WhatsApp</a></div>' +
-      '<div class="stats"><div><b>' + SECTIONS.length + '</b><span>प्रकार</span></div><div><b>' + countPhotos() + '+</b><span>डिझाईन्स</span></div><div><b>₹60</b><span>पासून सुरू</span></div></div>' +
+      '<div class="stats"><div><b>' + SECTIONS.length + '</b><span>' + t("stCol") + '</span></div><div><b>' + countPhotos() + '+</b><span>' + t("stDes") + '</span></div><div><b>₹60</b><span>' + t("stFrom") + '</span></div></div>' +
       '</div>' + slider() + '</div></section>';
     html += '<div class="pattern" aria-hidden="true"></div>';
-    html += '<div class="sec-title" id="popular"><h2>लोकप्रिय डिझाईन्स</h2><span>फोटो मोठा करून पहा</span></div><ul class="rail">';
+    html += '<div class="sec-title" id="popular"><h2>' + t("popH") + '</h2><span>' + t("popS") + '</span></div><ul class="rail">';
     POPULAR.forEach(function (it, i) {
       var s = find(it[0]);
-      html += '<li><button class="pop" type="button" data-i="' + i + '" aria-label="' + esc(s.name) + ' फोटो मोठा करा">' + img(it.slice(1), s.name, i < 3) +
-        (i < 3 ? '<span class="badge">आवडते</span>' : '') + '<span class="pn">' + esc(s.name) + '</span></button></li>';
+      html += '<li><button class="pop" type="button" data-i="' + i + '" aria-label="' + esc(nm(s)) + ' - ' + t("zoom") + '">' + img(it.slice(1), nm(s), i < 3) +
+        (i < 3 ? '<span class="badge">' + t("fav") + '</span>' : '') + '<span class="pn">' + esc(nm(s)) + '</span></button></li>';
     });
     html += '</ul>';
-    html += '<div class="sec-title" id="collections"><h2>आमचे प्रकार</h2><span>' + SECTIONS.length + ' collections</span></div><ul class="cats">';
+    html += '<div class="sec-title" id="collections"><h2>' + t("colH") + '</h2><span>' + SECTIONS.length + t("colS") + '</span></div><ul class="cats">';
     SECTIONS.forEach(function (s, i) {
-      html += '<li><a class="cat" href="#' + s.slug + '">' + img(s.photos[0], s.name, i < 4) + (s.isNew ? '<span class="new">NEW</span>' : '') +
-        '<span class="cat-body"><span class="cat-name">' + esc(s.name) + '</span>' +
-        '<span class="cat-meta"><span class="pill">' + esc(s.prices[0]) + '</span><span>' + s.photos.length + ' फोटो →</span></span></span></a></li>';
+      html += '<li><a class="cat" href="#' + s.slug + '">' + img(s.photos[0], nm(s), i < 4) + (s.isNew ? '<span class="new">NEW</span>' : '') +
+        '<span class="cat-body"><span class="cat-name">' + esc(nm(s)) + '</span>' +
+        '<span class="cat-meta"><span class="pill">' + esc(pr(s)[0]) + '</span><span>' + s.photos.length + t("photos") + '</span></span></span></a></li>';
     });
     html += '</ul>';
-    html += '<div class="sec-title" id="how"><h2>ऑर्डर कशी करावी</h2><span>फक्त 3 पायऱ्या</span></div><ol class="steps">' +
-      '<li><b>डिझाईन निवडा</b><span>आवडता प्रकार उघडा आणि फोटो मोठा करून पहा.</span></li>' +
-      '<li><b>WhatsApp दाबा</b><span>फोटोवरील हिरवे WhatsApp बटण दाबा, मेसेज आपोआप तयार होतो.</span></li>' +
-      '<li><b>साईज व कलर ठरवा</b><span>चॅटमध्ये साईज, कलर आणि किंमत निश्चित करा.</span></li></ol>';
-    html += '<div class="cta-band"><div><h3>तुमच्या घरासाठी खास रांगोळी मॅट हवी आहे?</h3><p>आत्ताच WhatsApp वर मेसेज करा.</p></div>' +
-      '<a class="btn btn-wa" href="' + waLink(null) + '" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>WhatsApp वर ऑर्डर करा</a></div>';
+    html += '<div class="sec-title" id="how"><h2>' + t("howH") + '</h2><span>' + t("howS") + '</span></div><ol class="steps">' +
+      '<li><b>' + t("hw1b") + '</b><span>' + t("hw1s") + '</span></li>' +
+      '<li><b>' + t("hw2b") + '</b><span>' + t("hw2s") + '</span></li>' +
+      '<li><b>' + t("hw3b") + '</b><span>' + t("hw3s") + '</span></li></ol>';
+    html += '<div class="cta-band"><div><h3>' + t("ctaH") + '</h3><p>' + t("ctaP") + '</p></div>' +
+      '<a class="btn btn-wa" href="' + waLink(null) + '" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>' + t("ctaBtn") + '</a></div>';
     view.innerHTML = html;
     document.title = "Art Forever";
     startSlider();
@@ -515,16 +590,16 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
   function indexOf(sec, file) { for (var i = 0; i < sec.photos.length; i++) if (sec.photos[i][0] === file) return i; return 0; }
 
   function slider() {
-    var h = '<div class="slider" id="slider" role="region" aria-roledescription="carousel" aria-label="आमच्या रांगोळी">';
+    var h = '<div class="slider" id="slider" role="region" aria-roledescription="carousel" aria-label="' + t("carousel") + '">';
     SLIDES.forEach(function (it, i) {
       var s = find(it[0]);
-      h += '<a class="slide' + (i === 0 ? " on" : "") + '" href="#' + s.slug + '" aria-label="' + esc(s.name) + '"><img class="bg" src="' + src(it[1]) + '" alt="" aria-hidden="true">' +
-        '<img class="fg" src="' + src(it[1]) + '" alt="' + esc(s.name) + '"' + (i === 0 ? "" : ' loading="lazy"') + '>' +
-        '<span class="cap"><span>' + esc(s.name) + '</span><small>पहा →</small></span></a>';
+      h += '<a class="slide' + (i === 0 ? " on" : "") + '" href="#' + s.slug + '" aria-label="' + esc(nm(s)) + '"><img class="bg" src="' + src(it[1]) + '" alt="" aria-hidden="true">' +
+        '<img class="fg" src="' + src(it[1]) + '" alt="' + esc(nm(s)) + '"' + (i === 0 ? "" : ' loading="lazy"') + '>' +
+        '<span class="cap"><span>' + esc(nm(s)) + '</span><small>' + t("view") + '</small></span></a>';
     });
     h += '<div class="dots">';
-    SLIDES.forEach(function (_, i) { h += '<button type="button" data-i="' + i + '" aria-label="स्लाईड ' + (i + 1) + '"' + (i === 0 ? ' aria-current="true"' : "") + '></button>'; });
-    h += '</div><button class="arrow prev" type="button" aria-label="मागील">‹</button><button class="arrow next" type="button" aria-label="पुढील">›</button></div>';
+    SLIDES.forEach(function (_, i) { h += '<button type="button" data-i="' + i + '" aria-label="' + t("slide") + (i + 1) + '"' + (i === 0 ? ' aria-current="true"' : "") + '></button>'; });
+    h += '</div><button class="arrow prev" type="button" aria-label="' + t("prev") + '">‹</button><button class="arrow next" type="button" aria-label="' + t("next") + '">›</button></div>';
     return h;
   }
   function startSlider() {
@@ -565,15 +640,15 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
 
   /* ---------- Section ---------- */
   function renderSection(s) {
-    var html = '<a class="back" href="#">← सर्व प्रकार</a><ul class="chips" aria-label="प्रकार">';
-    SECTIONS.forEach(function (x) { html += '<li><a href="#' + x.slug + '"' + (x === s ? ' aria-current="true"' : "") + ">" + esc(x.name) + "</a></li>"; });
-    html += '</ul><div class="sec-head"><h2>' + esc(s.name) + '</h2><ul class="prices">';
-    s.prices.forEach(function (p) { html += "<li>" + esc(p) + "</li>"; });
+    var html = '<a class="back" href="#">' + t("back") + '</a><ul class="chips" aria-label="' + t("chips") + '">';
+    SECTIONS.forEach(function (x) { html += '<li><a href="#' + x.slug + '"' + (x === s ? ' aria-current="true"' : "") + ">" + esc(nm(x)) + "</a></li>"; });
+    html += '</ul><div class="sec-head"><h2>' + esc(nm(s)) + '</h2><ul class="prices">';
+    pr(s).forEach(function (p) { html += "<li>" + esc(p) + "</li>"; });
     html += '</ul></div><div class="photos">';
     s.photos.forEach(function (p, i) {
-      html += '<figure class="photo' + (i > 3 ? " rv" : "") + '"><button class="zoom" type="button" data-i="' + i + '" aria-label="' + esc(s.name) + ' फोटो मोठा करा">' + img(p, s.name, i < 4) + '</button>' +
-        '<figcaption><span class="nm">' + esc(s.name) + '</span>' +
-        '<a class="enq" data-s="' + s.slug + '" data-i="' + i + '" href="' + waLink(s, i) + '" target="_blank" rel="noopener" aria-label="WhatsApp वर चौकशी करा: ' + esc(s.name) + '"><svg aria-hidden="true"><use href="#wa"/></svg>चौकशी</a></figcaption></figure>';
+      html += '<figure class="photo' + (i > 3 ? " rv" : "") + '"><button class="zoom" type="button" data-i="' + i + '" aria-label="' + esc(nm(s)) + ' - ' + t("zoom") + '">' + img(p, nm(s), i < 4) + '</button>' +
+        '<figcaption><span class="nm">' + esc(nm(s)) + '</span>' +
+        '<a class="enq" data-s="' + s.slug + '" data-i="' + i + '" href="' + waLink(s, i) + '" target="_blank" rel="noopener" aria-label="' + t("enqFor") + esc(nm(s)) + '"><svg aria-hidden="true"><use href="#wa"/></svg>' + t("enq") + '</a></figcaption></figure>';
     });
     view.innerHTML = html + "</div>";
     document.title = "Art Forever";
@@ -605,8 +680,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
     cur = (i + items.length) % items.length;
     var it = items[cur];
     lbImg.src = src(it.p[0]);
-    lbImg.alt = it.sec.name;
-    document.getElementById("lbName").textContent = it.sec.name;
+    lbImg.alt = nm(it.sec);
+    document.getElementById("lbName").textContent = nm(it.sec);
     document.getElementById("lbCount").textContent = (cur + 1) + " / " + items.length;
     var lw = document.getElementById("lbWa");
     lw.href = waLink(it.sec, it.idx); lw.setAttribute("data-s", it.sec.slug); lw.setAttribute("data-i", it.idx);
@@ -641,8 +716,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
     var p = sec.photos[idx];
     sheetFocus = document.activeElement;
     document.getElementById("shImg").src = src(p[0]);
-    document.getElementById("shImg").alt = sec.name;
-    document.getElementById("shName").textContent = sec.name;
+    document.getElementById("shImg").alt = nm(sec);
+    document.getElementById("shName").textContent = nm(sec);
     document.getElementById("shGo").href = waLink(sec, idx);
     sheet.hidden = false;
     document.getElementById("shClose").focus();
@@ -662,20 +737,40 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeSheet(); });
 
   /* ---------- Routing ---------- */
-  function route() {
+  function route(keepScroll) {
     closeSheet(); closeViewer(); stopSlider();
+    var y = window.pageYOffset;
     var slug = location.hash.replace(/^#/, "");
     var s = find(slug);
-    if (s) { renderSection(s); window.scrollTo(0, 0); return; }
+    if (s) { renderSection(s); window.scrollTo(0, keepScroll === true ? y : 0); return; }
     renderHome();
+    if (keepScroll === true) { window.scrollTo(0, y); return; }
     var target = slug && document.getElementById(slug);
     if (target) target.scrollIntoView(); else window.scrollTo(0, 0);
   }
 
-  var general = waLink(null);
-  ["topWa", "footWa", "fabWa"].forEach(function (id) { document.getElementById(id).href = general; });
+  /* ---------- Language ---------- */
+  function applyStatic() {
+    document.documentElement.lang = LANG;
+    document.querySelectorAll("[data-i18n]").forEach(function (el) { el.textContent = t(el.getAttribute("data-i18n")); });
+    document.querySelectorAll("[data-aria]").forEach(function (el) { el.setAttribute("aria-label", t(el.getAttribute("data-aria"))); });
+    document.querySelectorAll(".lang button").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-lang") === LANG ? "true" : "false"); });
+    var general = waLink(null);
+    ["topWa", "footWa", "fabWa"].forEach(function (id) { document.getElementById(id).href = general; });
+  }
+  function setLang(l) {
+    if (l === LANG) return;
+    LANG = l;
+    try { localStorage.setItem("af-lang", l); } catch (e) {}
+    applyStatic();
+    route(true);
+  }
+  document.querySelectorAll(".lang button").forEach(function (b) {
+    b.addEventListener("click", function () { setLang(b.getAttribute("data-lang")); });
+  });
+  applyStatic();
   document.getElementById("homeLink").addEventListener("click", function (e) { e.preventDefault(); if (location.hash) location.hash = ""; else route(); });
-  window.addEventListener("hashchange", route);
+  window.addEventListener("hashchange", function () { route(); });
   route();
 })();
 </script>
